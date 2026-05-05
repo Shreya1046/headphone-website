@@ -26,11 +26,11 @@ export default function StorySections() {
   const ctaY = useTransform(scrollYProgress, [0.85, 0.95], [50, 0]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none flex flex-col justify-center px-6 md:px-24 z-10 font-sans tracking-tight">
+    <div className="fixed inset-0 pointer-events-none z-10 font-sans tracking-tight">
       {/* 0-15% Hero */}
       <motion.div
         style={{ opacity: heroOpacity, y: heroY }}
-        className="absolute w-full left-0 right-0 flex flex-col items-center justify-center text-center -mt-96 md:-mt-[45vh]"
+        className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center px-6 md:px-24 -mt-24 md:-mt-32"
       >
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-white/95 mb-4 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
           Sony WH-1000XM6
@@ -46,7 +46,7 @@ export default function StorySections() {
       {/* 15-40% Engineering Reveal */}
       <motion.div
         style={{ opacity: engOpacity, x: engX }}
-        className="absolute left-6 md:left-24 top-[35vh] max-w-sm md:max-w-md"
+        className="absolute left-6 md:left-24 top-1/2 -translate-y-1/2 max-w-sm md:max-w-md"
       >
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-[#00D6FF]/80 mb-6 drop-shadow-xl">
           Precision-engineered <br /> for silence.
@@ -62,7 +62,7 @@ export default function StorySections() {
       {/* 40-65% Noise Cancelling */}
       <motion.div
         style={{ opacity: ncOpacity, x: ncX }}
-        className="absolute right-6 md:right-24 top-[35vh] max-w-sm md:max-w-md text-right flex flex-col items-end"
+        className="absolute right-6 md:right-24 top-1/2 -translate-y-1/2 max-w-sm md:max-w-md text-right flex flex-col items-end"
       >
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">
           Adaptive noise <br/> cancelling, redefined.
@@ -83,7 +83,7 @@ export default function StorySections() {
       {/* 65-85% Sound & Upscaling */}
       <motion.div
         style={{ opacity: soundOpacity, y: soundY }}
-        className="absolute left-6 md:left-24 top-[40vh] max-w-sm md:max-w-md"
+        className="absolute left-6 md:left-24 top-1/2 -translate-y-1/2 max-w-sm md:max-w-md"
       >
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6 pt-12">
           Immersive, <br /> lifelike sound.

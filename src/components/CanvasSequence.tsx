@@ -7,51 +7,45 @@ const FRAME_COUNT = 240;
 
 export default function CanvasSequence() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
   const { scrollYProgress } = useScroll();
-  const [images, setImages] = useState<HTMLImageElement[]>([]);
   const [imagesLoaded, setImagesLoaded] = useState(0);
+  const [mounted, setMounted] = useState(false);
 
-  // Preload images
   useEffect(() => {
+    setMounted(true);
+    
+    // Preload images
     const loadedImages: HTMLImageElement[] = [];
-    let loadedCount = 0;
+    let count = 0;
 
     for (let i = 1; i <= FRAME_COUNT; i++) {
       const img = new Image();
       const frameNumber = i.toString().padStart(3, "0");
       img.src = `/frames/ezgif-frame-${frameNumber}.jpg`;
       img.onload = () => {
-        loadedCount++;
-        setImagesLoaded(loadedCount);
+        count++;
+        setImagesLoaded(count);
+      };
+      img.onerror = () => {
+        console.error(`Failed to load frame ${frameNumber}`);
+        count++; 
+        setImagesLoaded(count);
       };
       loadedImages.push(img);
     }
-    setImages(loadedImages);
+    imagesRef.current = loadedImages;
   }, []);
 
   const drawFrame = (index: number) => {
-    if (!canvasRef.current || images.length === 0) {
-      console.log("drawFrame early return: no canvas or images", { hasCanvas: !!canvasRef.current, numImages: images.length });
-      return;
-    }
     const canvas = canvasRef.current;
+    if (!canvas || imagesRef.current.length === 0) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const img = images[index];
-    if (!img) {
-      console.log("drawFrame no image at index", index);
-      return;
-    }
-    if (!img.complete) {
-      console.log("drawFrame image not complete at index", index);
-      return;
-    }
+    const img = imagesRef.current[index];
+    if (!img || !img.complete) return;
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    // We want the image to "contain" realistically inside the window
     const imgRatio = img.width / img.height;
     const canvasRatio = canvas.width / canvas.height;
     
@@ -60,55 +54,60 @@ export default function CanvasSequence() {
     let offsetX = 0;
     let offsetY = 0;
 
-    // Use object-contain behavior but scale up
     if (imgRatio > canvasRatio) {
-      // Image is wider
-      drawWidth = canvas.width;
-      drawHeight = canvas.width / imgRatio;
-      offsetY = (canvas.height - drawHeight) / 2;
-    } else {
-      // Image is taller
+      // Image is wider than canvas - match height and crop sides
       drawHeight = canvas.height;
       drawWidth = canvas.height * imgRatio;
       offsetX = (canvas.width - drawWidth) / 2;
+    } else {
+      // Image is taller than canvas - match width and crop top/bottom
+      drawWidth = canvas.width;
+      drawHeight = canvas.width / imgRatio;
+      offsetY = (canvas.height - drawHeight) / 2;
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    // Draw directly on the raw #050505 canvas
     ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-    console.log(`drawFrame success: drawn index ${index} at width ${drawWidth} height ${drawHeight}`, { imgRatio, canvasRatio, offsetX, offsetY });
   };
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    // Map scroll progress (0-1) to frame index (0-239)
-    const frameIndex = Math.min(
-      FRAME_COUNT - 1,
-      Math.max(0, Math.floor(latest * FRAME_COUNT))
-    );
-    // Use requestAnimationFrame for smoothness
-    requestAnimationFrame(() => drawFrame(frameIndex));
-  });
-
-  // initial draw & resize handling
+  // Initial draw and resize handling
   useEffect(() => {
+    if (!mounted) return;
+
     const handleResize = () => {
+      if (canvasRef.current) {
+        canvasRef.current.width = window.innerWidth;
+        canvasRef.current.height = window.innerHeight;
+      }
+      
       const currentScrollY = window.scrollY;
       const maxScroll = document.body.scrollHeight - window.innerHeight;
       const progress = maxScroll > 0 ? currentScrollY / maxScroll : 0;
-      const frameIndex = Math.min(
-        FRAME_COUNT - 1,
-        Math.max(0, Math.floor(progress * FRAME_COUNT))
-      );
-      requestAnimationFrame(() => drawFrame(frameIndex));
+      
+      const animationEnd = 0.85; 
+      const animProgress = Math.min(1, progress / animationEnd);
+      const frameIndex = Math.floor(animProgress * (FRAME_COUNT - 1));
+      
+      drawFrame(frameIndex);
     };
 
-    if (imagesLoaded === FRAME_COUNT) {
-      handleResize();
-    }
-
     window.addEventListener("resize", handleResize);
+    handleResize(); 
+
     return () => window.removeEventListener("resize", handleResize);
-  }, [imagesLoaded, images]); // re-bind if images finish loading
+  }, [mounted, imagesLoaded]); 
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (imagesLoaded < 20) return; 
+
+    const animationEnd = 0.85;
+    const progress = Math.min(1, latest / animationEnd);
+    const frameIndex = Math.floor(progress * (FRAME_COUNT - 1));
+    
+    requestAnimationFrame(() => drawFrame(frameIndex));
+  });
+
+  if (!mounted) return null;
 
   return (
     <div className="sticky top-0 left-0 w-full h-screen bg-[#050505] overflow-hidden flex items-center justify-center -z-10">
@@ -119,7 +118,7 @@ export default function CanvasSequence() {
       {imagesLoaded < FRAME_COUNT && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white/50 text-sm gap-4 bg-[#050505] z-50">
           <div className="w-12 h-12 border-2 border-[#0050FF] border-t-transparent rounded-full animate-spin"></div>
-          <div>Loading Cinematic Experience ({Math.floor((imagesLoaded / FRAME_COUNT) * 100)}%)</div>
+          <div>Loading Experience ({Math.floor((imagesLoaded / FRAME_COUNT) * 100)}%)</div>
         </div>
       )}
     </div>

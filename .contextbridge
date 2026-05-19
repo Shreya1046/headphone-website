@@ -1,0 +1,31 @@
+{
+  "project": {
+    "name": "Headphone webiste ",
+    "description": "it is an interactive website with new high motion graphic web design",
+    "createdAt": "2026-05-19T17:18:44.680Z",
+    "lastUpdated": "2026-05-19T17:18:44.681Z"
+  },
+  "provider": "auto-format",
+  "detectedTools": [
+    "claude-code",
+    "cursor",
+    "gemini-code-assist"
+  ],
+  "detectionLayer": 1,
+  "customLogPath": null,
+  "docs": {
+    "prd": null,
+    "srd": null,
+    "architecture": null,
+    "implementationPlan": null,
+    "tasks": null,
+    "changelog": null,
+    "readme": "./README.md",
+    "buildLog": null,
+    "errorLog": null,
+    "docsFolder": null,
+    "testResults": null
+  },
+  "featureLog": [],
+  "docChanges": []
+}

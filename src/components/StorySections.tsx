@@ -33,7 +33,7 @@ export default function StorySections() {
         className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center px-6 md:px-24 -mt-24 md:-mt-32"
       >
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-white/95 mb-4 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
-          Sony WH-1000XM6
+          WH-1000XM6
         </h1>
         <p className="text-2xl md:text-3xl text-white/80 font-medium mb-3 drop-shadow-lg">
           Silence, perfected.

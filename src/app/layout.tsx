@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Sony WH-1000XM6",
+  title: "WH-1000XM6",
   description: "Silence, perfected.",
 };
 

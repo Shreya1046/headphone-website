@@ -9,7 +9,78 @@ npm run dev
 # or
 yarn dev
 # or
-pnpm dev
+pnpm dev# Next.js Project
+
+A modern web application built using **Next.js**, designed with a clean structure and optimized for performance.
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-repository-url>
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd <project-folder>
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+
+## 🛠️ Tech Stack
+
+- **Next.js** – React framework for building web applications.
+- **React.js** – Component-based user interface development.
+- **TypeScript** – Type-safe JavaScript development.
+- **CSS** – Styling and responsive design.
+- **Geist Font** – Modern typography powered by `next/font`.
+
+## 📂 Project Structure
+
+```text
+project/
+├── app/
+│   ├── page.tsx
+│   ├── layout.tsx
+│   └── globals.css
+├── public/
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+## 📚 Resources
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [React Documentation](https://react.dev/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Next.js Interactive Tutorial](https://nextjs.org/learn)
+
+## 🌐 Deployment
+
+The easiest way to deploy this project is through [Vercel](https://vercel.com/).
+
+For deployment instructions, check the [Next.js Deployment Documentation](https://nextjs.org/docs/app/building-your-application/deploying).
+
+---
+
+**Built with ❤️ using Next.js.**
 # or
 bun dev
 ```
